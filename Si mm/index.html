@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI MAMA - Especialistas en Lactancia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #ff7bac;
+            --accent-color: #ffb6c1;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1519682577862-22b62b24e493?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+
+        .hero-contact {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .hero-contact i {
+            margin-right: 10px;
+        }
+
+        /* Secciones */
+        section {
+            padding: 4rem 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #666;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+        }
+
+        /* Catálogo */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 220px;
+            background-color: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-features li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-features li i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add-cart, .btn-details {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-cart {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #3a5985;
+        }
+
+        .btn-details {
+            background-color: #f0f0f0;
+            color: var(--dark-color);
+        }
+
+        .btn-details:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Carrito de compras */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-item {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+
+        .cart-checkout {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-checkout:hover {
+            background-color: #ff5c9d;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        /* Formulario de contacto */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            width: 40px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #3a5985;
+        }
+
+        .success-message {
+            background-color: #2ecc71;
+            color: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-heart"></i></div>
+                <div>
+                    <h1>SI <span>MAMA</span></h1>
+                    <div class="tagline">ESPECIALISTA EN LACTANCIA</div>
+                </div>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#manuales">Extractores Manuales</a></li>
+                    <li><a href="#electronicos">Extractores Eléctricos</a></li>
+                    <li><a href="#accesorios">Accesorios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li class="cart-icon" id="cartIcon">
+                        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2>¿No sabes qué extractor de leche adquirir?</h2>
+            <p>Te ofrecemos una gama de extractores de lactancia materna y realizamos demostraciones en domicilios, hospitales, clínicas, etc. para que escojas tu extractor según tu necesidad.</p>
+            <a href="tel:+59162303015" class="hero-contact">
+                <i class="fas fa-phone-alt"></i> Inf. 62303015
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección Catálogo -->
+    <section id="catalogo">
+        <div class="container">
+            <h2>Catálogo 2025</h2>
+            <p class="section-subtitle">La leche materna es amor, convertido en alimento...</p>
+            
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="all">Todos los productos</button>
+                <button class="tab-btn" data-category="manual">Extractores Manuales</button>
+                <button class="tab-btn" data-category="electric">Extractores Eléctricos</button>
+                <button class="tab-btn" data-category="accessories">Accesorios</button>
+            </div>
+            
+            <div class="products-grid" id="productsContainer">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Extractores Manuales -->
+    <section id="manuales" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>Extractores Manuales</h2>
+            <p class="section-subtitle">Extracción suave y controlada al ritmo que necesitas</p>
+            
+            <div class="products-grid" id="manualProducts">
+                <!-- Los productos manuales se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Extractores Eléctricos -->
+    <section id="electronicos">
+        <div class="container">
+            <h2>Extractores Eléctricos</h2>
+            <p class="section-subtitle">Tecnología avanzada para una lactancia cómoda y eficiente</p>
+            
+            <div class="products-grid" id="electricProducts">
+                <!-- Los productos eléctricos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Accesorios -->
+    <section id="accesorios" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>Accesorios para Lactancia</h2>
+            <p class="section-subtitle">Todo lo que necesitas para una lactancia exitosa</p>
+            
+            <div class="products-grid" id="accessoryProducts">
+                <!-- Los accesorios se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <p class="section-subtitle">¿Tienes dudas sobre qué extractor elegir? ¡Te asesoramos!</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Teléfono:</strong><br>
+                            <a href="tel:+59162303015">+591 62303015</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Servicios:</strong><br>
+                            Demostraciones en domicilios, hospitales, clínicas
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-user-check"></i>
+                        <div>
+                            <strong>Asesoría personalizada:</strong><br>
+                            Te ayudamos a elegir el extractor según tu necesidad
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <strong>Capacitación incluida:</strong><br>
+                            Te enseñamos uso adecuado, esterilización y ensamblado
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto *</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                    </form>
+                    
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SI MAMA</h3>
+                    <p>Especialistas en lactancia materna. Te ayudamos a elegir el extractor perfecto según tus necesidades y te enseñamos su uso correcto.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Catálogo</h3>
+                    <a href="#manuales">Extractores Manuales</a>
+                    <a href="#electronicos">Extractores Eléctricos</a>
+                    <a href="#accesorios">Accesorios</a>
+                    <a href="#accesorios">Calentador de Biberones</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-phone"></i> +591 62303015</p>
+                    <p>Demostraciones en domicilios, hospitales y clínicas</p>
+                    <p>Te asesoramos en la creación de tu banco de leche</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 SI MAMA - Especialistas en Lactancia. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrito de compras -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Tu Carrito</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Los items del carrito se cargarán dinámicamente -->
+            <div class="empty-cart" id="emptyCart">
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            Total: <span id="totalAmount">0</span> Bs.
+        </div>
+        
+        <button class="cart-checkout" id="checkoutBtn" style="display: none;">
+            <i class="fas fa-check"></i> Proceder al Pago
+        </button>
+    </div>
+
+    <script>
+        // Base de datos de productos (simulada)
+        const products = [
+            // EXTRACTORES MANUALES
+            {
+                id: 1,
+                name: "Extractor Manual NIKI",
+                description: "Extractor manual de alta calidad, libre de BPA 0%.",
+                price: 90,
+                category: "manual",
+                features: ["BPA 0%", "Succión ajustable", "Fácil de limpiar"],
+                icon: "fas fa-hand-holding-medical"
+            },
+            {
+                id: 2,
+                name: "Extractor Manual HAHA PRINCE",
+                description: "Extractor manual con succionador de doble nivel, libre de BPA 0%.",
+                price: 120,
+                category: "manual",
+                features: ["BPA 0%", "Succionador doble nivel", "Diseño ergonómico"],
+                icon: "fas fa-hand-holding-heart"
+            },
+            // EXTRACTORES ELÉCTRICOS
+            {
+                id: 3,
+                name: "Extractor RH-289",
+                description: "Extractor eléctrico inalámbrico con 3 modos y 9 niveles ajustables.",
+                price: 320,
+                category: "electric",
+                features: ["3 modos: masaje, succión, automático", "9 niveles ajustables", "Bajo ruido", "Portable USB"],
+                icon: "fas fa-bolt"
+            },
+            {
+                id: 4,
+                name: "Extractor Eléctrico Alta Fuerza",
+                description: "Extractor eléctrico con 2 modos de succión y 5 niveles.",
+                price: 300,
+                category: "electric",
+                features: ["2 modos: masaje y extracción", "5 niveles de succión", "Conexión eléctrica", "Incluye cable USB"],
+                icon: "fas fa-plug"
+            },
+            {
+                id: 5,
+                name: "Extractor Doble DR GYM",
+                description: "Extractor eléctrico doble con sistema de extracción con manguera.",
+                price: 350,
+                category: "electric",
+                features: ["Extractor doble", "2 teteros anti-gases", "Funciona con USB", "Libre de BPA"],
+                icon: "fas fa-dumbbell"
+            },
+            {
+                id: 6,
+                name: "Extractor MY-376",
+                description: "Extractor eléctrico con pantalla LED táctil y batería recargable.",
+                price: 0,
+                category: "electric",
+                features: ["3 modos y 9 niveles", "Batería recargable", "Pantalla LED táctil", "Ruido <60dB"],
+                icon: "fas fa-mobile-alt"
+            },
+            {
+                id: 7,
+                name: "Extractor MY-373",
+                description: "Extractor portátil con 4 modos y 12 niveles ajustables.",
+                price: 450,
+                category: "electric",
+                features: ["4 modos de funcionamiento", "12 niveles ajustables", "Sistema cerrado antireflujo", "Diseño a prueba de caídas"],
+                icon: "fas fa-shield-alt"
+            },
+            {
+                id: 8,
+                name: "Extractor MY-379",
+                description: "Extractor portátil con 4 modos y 12 niveles para bombeo eficiente.",
+                price: 0,
+                category: "electric",
+                features: ["4 modos de funcionamiento", "12 niveles ajustables", "Sistema cerrado", "Bombeo cómodo e indoloro"],
+                icon: "fas fa-baby"
+            },
+            {
+                id: 9,
+                name: "Extractor RH-668",
+                description: "Extractor eléctrico todo en uno con diseño invisible bajo la ropa.",
+                price: 550,
+                category: "electric",
+                features: ["3 modos y 9 niveles", "Diseño todo en uno", "Silicona grado alimenticio", "Incluye vaso de vidrio"],
+                icon: "fas fa-user-secret"
+            },
+            {
+                id: 10,
+                name: "Extractor MY-382.1",
+                description: "Extractor eléctrico con 4 modos, 12 niveles e incluye repuestos.",
+                price: 620,
+                category: "electric",
+                features: ["4 modos de funcionamiento", "12 niveles ajustables", "Incluye repuestos", "2 bridas de 21 y 19 mm"],
+                icon: "fas fa-box"
+            },
+            {
+                id: 11,
+                name: "Extractor MY-375",
+                description: "Extractor eléctrico con 4 modos, 12 niveles y capacidad de 210ml.",
+                price: 550,
+                category: "electric",
+                features: ["4 modos de funcionamiento", "12 niveles ajustables", "Capacidad 210ml", "Incluye repuestos"],
+                icon: "fas fa-tint"
+            },
+            {
+                id: 12,
+                name: "Extractor S32",
+                description: "Extractor de leche con garantía de un año y múltiples accesorios.",
+                price: 900,
+                category: "electric",
+                features: ["Garantía de 1 año", "Incluye repuesto", "3 bridas (21,19,15 mm)", "Bolsitas pre-esterilizadas"],
+                icon: "fas fa-award"
+            },
+            {
+                id: 13,
+                name: "Extractor S33",
+                description: "Extractor de leche más cómodo y con menos ruido.",
+                price: 1000,
+                category: "electric",
+                features: ["Máxima portabilidad", "Bajo nivel de ruido", "Diseño antireflujo", "Garantía de 1 año"],
+                icon: "fas fa-volume-mute"
+            },
+            // ACCESORIOS
+            {
+                id: 14,
+                name: "Bolsa de Almacenamiento 200ml (30 unidades)",
+                description: "Bolsitas de almacenamiento para leche materna.",
+                price: 60,
+                category: "accessories",
+                features: ["30 unidades", "Capacidad 200ml", "Pre-esterilizadas"],
+                icon: "fas fa-archive"
+            },
+            {
+                id: 15,
+                name: "Insertos de Brida 19 o 21 mm",
+                description: "Insertos de brida para adaptadores de pezón.",
+                price: 30,
+                category: "accessories",
+                features: ["Medidas 19 o 21 mm", "Compatibles con múltiples extractores"],
+                icon: "fas fa-circle"
+            },
+            {
+                id: 16,
+                name: "Insertos de Brida 17 o 15 mm",
+                description: "Insertos de brida pequeños para pezones más pequeños.",
+                price: 60,
+                category: "accessories",
+                features: ["Medidas 17 o 15 mm", "Para pezones más pequeños"],
+                icon: "fas fa-circle-notch"
+            },
+            {
+                id: 17,
+                name: "Recolectoras de Leche (6 piezas)",
+                description: "Recolectoras de leche materna para uso práctico.",
+                price: 65,
+                category: "accessories",
+                features: ["6 piezas", "Fáciles de usar", "Compatibles con múltiples sistemas"],
+                icon: "fas fa-fill-drip"
+            },
+            {
+                id: 18,
+                name: "Vasos de Almacenamiento (6 unidades)",
+                description: "Vasos para almacenamiento de leche materna.",
+                price: 100,
+                category: "accessories",
+                features: ["6 unidades", "Fáciles de esterilizar", "Tapa segura"],
+                icon: "fas fa-wine-glass-alt"
+            },
+            {
+                id: 19,
+                name: "Calentador de Biberones",
+                description: "Calentador portátil para biberones con múltiples adaptadores.",
+                price: 350,
+                category: "accessories",
+                features: ["Portátil y compacto", "4 temperaturas ajustables", "6 adaptadores incluidos", "Carga USB-C"],
+                icon: "fas fa-thermometer-half"
+            }
+        ];
+
+        // Carrito de compras
+        let cart = JSON.parse(localStorage.getItem('siMamaCart')) || [];
+
+        // DOM cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar componentes
+            initMobileMenu();
+            loadProducts();
+            loadProductsByCategory();
+            initTabs();
+            initCart();
+            initContactForm();
+            updateCartCount();
+        });
+
+        // Menú móvil
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        // Cargar productos en el catálogo principal
+        function loadProducts() {
+            const productsContainer = document.getElementById('productsContainer');
+            productsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Cargar productos por categoría
+        function loadProductsByCategory() {
+            const manualProducts = document.getElementById('manualProducts');
+            const electricProducts = document.getElementById('electricProducts');
+            const accessoryProducts = document.getElementById('accessoryProducts');
+            
+            // Limpiar contenedores
+            manualProducts.innerHTML = '';
+            electricProducts.innerHTML = '';
+            accessoryProducts.innerHTML = '';
+            
+            // Filtrar y agregar productos por categoría
+            const manualProductsList = products.filter(p => p.category === 'manual');
+            const electricProductsList = products.filter(p => p.category === 'electric');
+            const accessoryProductsList = products.filter(p => p.category === 'accessories');
+            
+            manualProductsList.forEach(product => {
+                const productCard = createProductCard(product);
+                manualProducts.appendChild(productCard);
+            });
+            
+            electricProductsList.forEach(product => {
+                const productCard = createProductCard(product);
+                electricProducts.appendChild(productCard);
+            });
+            
+            accessoryProductsList.forEach(product => {
+                const productCard = createProductCard(product);
+                accessoryProducts.appendChild(productCard);
+            });
+        }
+
+        // Crear tarjeta de producto
+        function createProductCard(product) {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card fade-in';
+            productCard.dataset.category = product.category;
+            
+            // Formatear precio
+            const priceDisplay = product.price > 0 ? `${product.price} Bs.` : "Consultar precio";
+            
+            productCard.innerHTML = `
+                <div class="product-image">
+                    <i class="${product.icon}"></i>
+                    <div class="product-badge">${product.category === 'manual' ? 'Manual' : product.category === 'electric' ? 'Eléctrico' : 'Accesorio'}</div>
+                </div>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <ul class="product-features">
+                        ${product.features.map(feature => `<li><i class="fas fa-check"></i> ${feature}</li>`).join('')}
+                    </ul>
+                    <div class="product-price">${priceDisplay}</div>
+                    <div class="product-actions">
+                        <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Agregar
+                        </button>
+                        <button class="btn-details" onclick="showProductDetails(${product.id})">
+                            <i class="fas fa-info-circle"></i> Detalles
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return productCard;
+        }
+
+        // Mostrar detalles del producto
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            let details = `Detalles de ${product.name}:\n\n`;
+            details += `${product.description}\n\n`;
+            details += `Categoría: ${product.category === 'manual' ? 'Extractor Manual' : product.category === 'electric' ? 'Extractor Eléctrico' : 'Accesorio'}\n`;
+            details += `Precio: ${product.price > 0 ? `${product.price} Bs.` : "Consultar precio"}\n\n`;
+            details += `Características:\n`;
+            product.features.forEach(feature => {
+                details += `• ${feature}\n`;
+            });
+            details += `\n¿Te interesa este producto? Contáctanos al 62303015 para más información o agrégalo al carrito.`;
+            
+            alert(details);
+        }
+
+        // Inicializar pestañas de categorías
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover clase active de todos los botones
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // Agregar clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    filterProducts(category);
+                });
+            });
+        }
+
+        // Filtrar productos por categoría
+        function filterProducts(category) {
+            const productCards = document.querySelectorAll('#productsContainer .product-card');
+            
+            productCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.classList.add('fade-in');
+                    }, 10);
+                } else {
+                    card.classList.remove('fade-in');
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Carrito de compras
+        function initCart() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const closeCart = document.getElementById('closeCart');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            // Abrir carrito
+            cartIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartSidebar.classList.add('active');
+                cartOverlay.classList.add('active');
+                updateCartDisplay();
+            });
+            
+            // Cerrar carrito
+            closeCart.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            });
+            
+            cartOverlay.addEventListener('click', function() {
+                cartSidebar.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            });
+            
+            // Proceder al pago
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) return;
+                
+                // Aquí se enviaría la información a la base de datos XAMPP
+                saveOrderToDatabase();
+                
+                alert('¡Gracias por tu compra! Nos pondremos en contacto contigo para coordinar la entrega y pago. Teléfono: 62303015');
+                cart = [];
+                localStorage.setItem('siMamaCart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+                cartSidebar.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            });
+        }
+
+        // Agregar producto al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Verificar si el producto ya está en el carrito
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    icon: product.icon
+                });
+            }
+            
+            // Guardar carrito en localStorage
+            localStorage.setItem('siMamaCart', JSON.stringify(cart));
+            
+            // Actualizar interfaz
+            updateCartCount();
+            updateCartDisplay();
+            
+            // Mostrar mensaje de confirmación
+            alert(`¡${product.name} agregado al carrito!`);
+        }
+
+        // Actualizar contador del carrito
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Actualizar visualización del carrito
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const totalAmount = document.getElementById('totalAmount');
+            
+            // Limpiar carrito
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            
+            // Calcular total
+            let total = 0;
+            
+            // Agregar items al carrito
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-img">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} Bs. x ${item.quantity}</div>
+                        <div class="cart-item-total">${itemTotal} Bs.</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Actualizar total
+            totalAmount.textContent = total;
+            cartTotal.style.display = 'block';
+            checkoutBtn.style.display = 'block';
+        }
+
+        // Actualizar cantidad de un producto en el carrito
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                // Si la cantidad es 0 o menor, eliminar del carrito
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                // Guardar cambios
+                localStorage.setItem('siMamaCart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+            }
+        }
+
+        // Eliminar producto del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('siMamaCart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Formulario de contacto
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obtener datos del formulario
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    subject: document.getElementById('subject').value.trim(),
+                    message: document.getElementById('message').value.trim(),
+                    date: new Date().toISOString()
+                };
+                
+                // Aquí se enviarían los datos a la base de datos XAMPP
+                saveContactToDatabase(formData);
+                
+                // Mostrar mensaje de éxito
+                successMessage.style.display = 'block';
+                contactForm.reset();
+                
+                // Ocultar mensaje después de 5 segundos
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+        }
+
+        // Función para guardar pedido en la base de datos (simulación)
+        function saveOrderToDatabase() {
+            const orderData = {
+                cart: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                date: new Date().toISOString(),
+                status: 'pendiente'
+            };
+            
+            // En un entorno real, aquí harías una petición fetch a tu backend PHP
+            console.log('Guardando pedido en la base de datos:', orderData);
+            
+            // Ejemplo de código para enviar a PHP (descomentar cuando tengas el backend)
+            /*
+            fetch('guardar_pedido.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Pedido guardado:', data);
+            })
+            .catch(error => {
+                console.error('Error al guardar pedido:', error);
+            });
+            */
+        }
+
+        // Función para guardar contacto en la base de datos (simulación)
+        function saveContactToDatabase(contactData) {
+            // En un entorno real, aquí harías una petición fetch a tu backend PHP
+            console.log('Guardando contacto en la base de datos:', contactData);
+            
+            // Ejemplo de código para enviar a PHP (descomentar cuando tengas el backend)
+            /*
+            fetch('guardar_contacto.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(contactData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Contacto guardado:', data);
+            })
+            .catch(error => {
+                console.error('Error al guardar contacto:', error);
+            });
+            */
+        }
+
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
